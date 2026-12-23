@@ -219,7 +219,7 @@ function Method() {
                     className="inline mono"
                     target="_blank"
                     rel="noreferrer"
-                    href={repo + '/blob/main/' + file}
+                    href={repo + '/blob/main/matlab/' + file}
                   >
                     <FileCode2 />
                     {file}

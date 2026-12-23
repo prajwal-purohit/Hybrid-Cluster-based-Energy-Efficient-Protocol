@@ -335,7 +335,7 @@ export default function Simulator() {
           </p>
           <a
             className="inline"
-            href={repo + '/blob/main/comparision.m'}
+            href={repo + '/blob/main/matlab/comparision.m'}
             target="_blank"
             rel="noreferrer"
           >

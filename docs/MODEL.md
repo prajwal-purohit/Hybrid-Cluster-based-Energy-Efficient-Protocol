@@ -1,12 +1,13 @@
 # Reading the simulation
 
-The site presents the team's May 2026 report and a separate browser adaptation of [comparision.m](../matlab/comparision.m). Both PDFs and all six .m files came from [this repository snapshot](https://github.com/prajwal-purohit/Hybrid-Cluster-Based-Energy-Efficient-Protocol/tree/bd03dd7a9d2e5ed6ed167106b48c73808830720b). Original filenames are retained.
+The site presents the team's May 2026 report and a separate browser adaptation of [comparision.m](../matlab/comparision.m). Both PDFs and all six .m files came from [this repository snapshot](https://github.com/prajwal-purohit/Hybrid-Cluster-based-Energy-Efficient-Protocol/tree/363805c51c95d761ff40cc4545e3d33b369f8eac). Original filenames are retained.
 
 ## Which algorithm runs where?
 
 | Source | Scope |
 | --- | --- |
 | Report | Proposed spatial K-means grouping, energy-aware head selection, fuzzy scheduling and multi-hop routing |
+| [routing.m](../matlab/routing.m) | K-means clustering of live sensors and highest-energy head selection within each cluster |
 | aischduling.m | Fuzzy head ranking, nearest-head membership and a visualization of relay links |
 | multihub.m | An illustration of head-to-head relaying toward a base station |
 | comparision.m | Per-round energy-ranked heads, nearest-head membership, fuzzy active/sleep decisions and direct head-to-sink transmission |

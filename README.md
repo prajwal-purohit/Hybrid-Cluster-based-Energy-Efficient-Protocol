@@ -1,69 +1,72 @@
-# HC-EEP · Hybrid Cluster-Based Energy Efficient Protocol with AI Scheduling
+# HC-EEP · Hybrid Cluster-Based Energy Efficient Protocol
 
-A website and interactive wireless sensor network experiment based on the final-year B.Tech. project at Government College of Engineering, Keonjhar. The frontend uses React, TypeScript and Vite. The browser runs a seeded comparison in a Web Worker. The original MATLAB scripts are preserved separately.
+**AI scheduling for wireless sensor networks** · B.Tech. final-year research project · 2025–2026
 
-## Open the website immediately
+[**Open the simulator**](https://hybrid-cluster-based-energy-efficient-protocol.vercel.app/#simulator) · [MATLAB experiments](matlab/) · [Project report](public/project-report.pdf) · [Presentation](public/project-presentation.pdf)
 
-Extract the entire ZIP. Open **Preview.html** in Chrome, Brave or Edge. Keep the adjacent public folder in place for the project report, presentation and logo. The simulator works offline. Links to GitHub need an internet connection.
+How long can a network of battery-powered sensors keep collecting useful data? HC-EEP uses fuzzy logic to decide when a sensor should transmit and assigns the cost of forwarding data to sensors with more energy left.
 
-Use **Launch simulator**, change a parameter and click **Run simulation**. Select a metric and drag across the plot to inspect an earlier round. You can also focus the plot with Tab and use the arrow keys. **Export CSV** saves both series, including the initial state.
+The project combines six MATLAB experiments with a React and TypeScript simulator. You can compare HC-EEP with a simplified LEACH baseline on the same sensor layout, inspect individual rounds and export the results as CSV.
 
-The opening illustration shows a multi-hop network. The simulator follows the direct-to-sink comparison script. See [Model notes](docs/MODEL.md) for the assumptions and differences from MATLAB.
+## What the simulation revealed
 
-## Deploy to Vercel from Windows
+**More surviving sensors can still mean fewer delivered packets.** In one reproducible browser run, all 100 HC-EEP sensors retained some charge at round 3,000. LEACH exhausted every battery but recorded 19,083 more packet receptions over the run.
 
-Install [Node.js 24 LTS](https://nodejs.org/) with npm. Open the extracted hc-eep folder in File Explorer. In the address bar, type `cmd` and press Enter. The command prompt should open in the folder containing package.json.
+| Measurement | HC-EEP | LEACH |
+| --- | ---: | ---: |
+| Sensors alive at round 2,000 | 100 | 45 |
+| Energy remaining at round 2,000 | 8.76 J | 2.06 J |
+| Sensors alive at round 3,000 | 100 | 0 |
+| Total packet attempts | 207,659 | 255,668 |
+| Total packet receptions | 190,098 | 209,181 |
 
-Run these commands one at a time.
+**Reproduce this run** — Select 100 sensors, 0.5 J per sensor, 3,000 rounds and seed 42. Inspect **Alive nodes** and **Received**. The network covers 100 × 100 m with the base station at (50, 150) m.
 
-```bat
+A sleeping sensor counts as alive. Packet counts include forwarding traffic, so they cannot tell us how many unique readings reached the base station. The scripts also assign different reception probabilities and radio costs to the two protocols. These results describe one simulated scenario. [Read the model assumptions](docs/MODEL.md).
+
+## Engineering highlights
+
+| Skill | Implementation | Source |
+| --- | --- | --- |
+| Unsupervised learning | Group live sensors by position using K-means and choose the highest-energy member of each cluster. | [MATLAB clustering](matlab/routing.m) |
+| Fuzzy inference | Combine residual energy and distance in a four-rule Mamdani system to choose between sleep and transmission. | [MATLAB comparison](matlab/comparision.m) |
+| Network routing | Find a relay closer to the base station and compare its distance with a direct hop. | [Multi-hop experiment](matlab/multihub.m) |
+| Numerical modeling | Calculate radio costs, track battery depletion and reproduce experiments with seeded random draws. | [TypeScript model](src/model/experiment.ts) |
+| Frontend engineering | Run calculations in a Web Worker and present five interactive metrics with CSV export. | [Worker](src/model/worker.ts) · [React interface](src/components/Simulator.tsx) |
+| Automated testing | Check radio costs, fuzzy decision boundaries, reproducibility, packet counts and depleted nodes. | [Model tests](tests/model.test.ts) |
+
+The browser follows the MATLAB comparison script. It ranks sensors by remaining energy, selects the top 10% as heads and assigns each sensor to its nearest head. Heads transmit directly to the base station. The K-means and multi-hop experiments are separate so their effects can be studied independently.
+
+## Run locally
+
+Use Node.js 24 and npm. From the repository root, run the following commands.
+
+```bash
 npm ci
 npm test
-npm run build
-npx vercel@latest login
-npx vercel@latest --prod
+npm run dev
 ```
 
-1. Sign in through the browser when prompted. Choose the Vercel account or team that should own the site.
-2. Select a new project unless you already have one specifically for HC-EEP. A suggested name is `hc-eep`.
-3. Use the current directory `./` as the project root. Keep the Vite preset, `npm run build` build command and `dist` output directory.
-4. Open the production URL printed by the CLI. Test **View report**, **Run simulation** and **Export CSV** on the deployed site.
+Open the local URL printed by Vite. The web simulator runs entirely in the browser. MATLAB is only needed to run the original experiments.
 
-The public folder contains the original PDFs, including team names and student registration numbers already present in the source repository. Review those files before publishing. Replace them with redacted versions under the same filenames if needed.
+[MATLAB setup and script guide](matlab/README.md) · [Build, offline preview and Vercel deployment](docs/DEPLOYMENT.md)
 
-### Deploy through GitHub instead
-
-1. Create a new GitHub repository for the website or use a separate folder in your research repository. Keep the original project intact.
-2. Commit the website source including package.json, package-lock.json, src, public, index.html, tsconfig.json, vite.config.ts and vercel.json. Keep the tests, scripts and docs for maintenance. The supplied .gitignore excludes generated files.
-3. Go to [Vercel New Project](https://vercel.com/new), import that repository and select the folder containing package.json as the root.
-4. Confirm the Vite settings above. Choose Node.js 24 if you need to set the runtime. Click **Deploy**.
-
-No database, environment variables, Python service, MATLAB server or API keys are required. Only the contents of the production build are served. Vercel documentation covers [Vite projects](https://vercel.com/docs/frameworks/frontend/vite) and [CLI deployments](https://vercel.com/docs/cli/deploy).
-
-## Maintain the site
-
-| Command | Purpose |
-| --- | --- |
-| `npm ci` | Install the locked dependencies with Node 24 |
-| `npm run dev` | Start the development server and open the local address it prints |
-| `npm test` | Test the radio model, fuzzy threshold, reproducibility, energy balance and export |
-| `npm run build` | Type-check and produce dist |
-| `npm run preview` | Serve the built site locally |
-| `npm run offline` | Rebuild and refresh Preview.html after source edits |
+## Repository guide
 
 | Directory | Contents |
 | --- | --- |
-| src/components | Animated field, simulator controls and chart |
-| src/content | Team credits, literature review, method and repository links |
-| src/model | Simulation, Web Worker and CSV generation |
-| public | Report, slides, site mark and dependency notices |
-| matlab | Six original .m files, preserved for separate use in MATLAB |
-| tests | Node test suite |
-| scripts | Offline preview generator |
-| docs | Reproducibility notes and limitations |
+| [matlab/](matlab/) | Six original MATLAB scripts and experiment guide |
+| [src/model/](src/model/) | Simulation engine, CSV serialization and worker |
+| [src/components/](src/components/) | Animated sensor field, controls and charts |
+| [src/content/](src/content/) | Literature review, methodology and contributor credits |
+| [tests/](tests/) | Automated model tests |
+| [public/](public/) | Research PDFs, site logo and dependency notices |
+| [docs/](docs/) · [scripts/](scripts/) | Model notes, deployment instructions and offline preview generator |
 
-## Academic credit
+## Research team
 
-Biswajit Majhi, Jagadish Prasad Sahu, Pragyan Kumbhakar, Prajwal Purohit, Subhankar Samal and Suryakanta Barik. Supervised by Dr. Mukesh Bathre, Department of Computer Science and Engineering, Government College of Engineering, Keonjhar, Odisha, 2025–2026.
+**Government College of Engineering, Keonjhar** · Computer Science and Engineering · May 2026
 
-[Original research repository](https://github.com/prajwal-purohit/Hybrid-Cluster-Based-Energy-Efficient-Protocol) · [May 2026 report](public/project-report.pdf) · [Slides](public/project-presentation.pdf)
+Biswajit Majhi, Jagadish Prasad Sahu, Pragyan Kumbhakar, [Prajwal Purohit](https://github.com/prajwal-purohit), Subhankar Samal and Suryakanta Barik worked on this project under the supervision of **Dr. Mukesh Bathre**.
+
+The [project report](public/project-report.pdf) includes the original MATLAB comparison plots on pages 35–37 and the literature references on pages 40–41.

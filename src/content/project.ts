@@ -1,5 +1,5 @@
 export const repo =
-  'https://github.com/prajwal-purohit/Hybrid-Cluster-Based-Energy-Efficient-Protocol'
+  'https://github.com/prajwal-purohit/Hybrid-Cluster-based-Energy-Efficient-Protocol'
 export const papers = [
   [
     '1965',
