@@ -1,0 +1,316 @@
+.simTitle,
+.labTitle,
+.readings,
+.axis,
+.metrics {
+  display: flex;
+  align-items: center;
+}
+.simTitle,
+.axis {
+  justify-content: space-between;
+}
+.export {
+  font-size: 14px;
+  height: 42px;
+  padding: 0 17px;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.5;
+}
+.lab {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: clamp(240px, 23vw, 312px) minmax(0, 1fr);
+  border: 1px solid #263849;
+  background: var(--panel);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.lab form {
+  background: #101c29;
+  padding: 26px;
+  display: grid;
+  gap: 16px;
+  border-right: 1px solid #263849;
+}
+.labTitle {
+  font: 650 18px var(--type);
+  gap: 10px;
+  grid-column: 1/-1;
+}
+.labTitle > svg {
+  color: var(--mint);
+}
+.labTitle .icon {
+  margin-left: auto;
+}
+.lab label {
+  display: block;
+  font-size: 14px;
+  color: #b6c6d5;
+}
+.lab select,
+.lab input[type='number'] {
+  display: block;
+  width: 100%;
+  font-size: 15px;
+  color: white;
+  background: #0b141f;
+  margin-top: 7px;
+  border: 1px solid #2b4052;
+  border-radius: 7px;
+  padding: 0 10px;
+  height: 41px;
+}
+.lab .primary {
+  grid-column: 1/-1;
+  height: 44px;
+  font-size: 15px;
+  margin-top: 5px;
+}
+.results {
+  padding: 27px clamp(20px, 2.6vw, 46px) 23px;
+}
+.metrics {
+  border-bottom: 1px solid #263849;
+  gap: clamp(16px, 2vw, 38px);
+  flex-wrap: wrap;
+}
+.metrics button {
+  font-weight: 500;
+  font-size: 15px;
+  padding: 9px 0 13px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+.metrics button:hover,
+.metrics button[aria-pressed='true'] {
+  color: var(--mint);
+}
+.metrics button[aria-pressed='true'] {
+  border-color: var(--mint);
+}
+.runInfo,
+.axis,
+.gridline,
+.at b {
+  color: #9eb0c3;
+  font: 12px var(--mono);
+}
+.runInfo,
+.results > p {
+  margin-top: 20px;
+}
+.readings {
+  gap: 9%;
+  margin: 22px 0 31px;
+}
+.readings span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: #c2cdd9;
+}
+.readings b {
+  display: block;
+  font: 650 24px var(--type);
+  letter-spacing: -0.04em;
+  margin-top: 4px;
+}
+.readings .at {
+  margin-left: auto;
+  text-align: right;
+}
+.at span {
+  justify-content: flex-end;
+}
+.at b {
+  color: #e7eff8;
+}
+.hybrid {
+  --series: var(--mint);
+}
+.leach {
+  --series: #75acff;
+}
+.hybrid span:before,
+.leach span:before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--series);
+}
+.chart {
+  position: relative;
+  margin: 0 12px 46px 50px;
+  height: 225px;
+}
+.chart > svg,
+.chart input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.chart input {
+  margin: 0;
+  cursor: crosshair;
+  opacity: 0;
+}
+.chart:focus-within {
+  outline: 1px dotted var(--muted);
+  outline-offset: 6px;
+}
+.cursor,
+.gridline {
+  position: absolute;
+}
+.cursor {
+  height: 100%;
+  border-left: 1px dashed #a5b8c4a1;
+}
+.cursor i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: var(--series);
+  border-radius: 50%;
+  transform: translate(-55%, -50%);
+  border: 2px solid var(--panel);
+}
+.gridline {
+  width: 100%;
+  border-top: 1px dashed #293846;
+}
+.gridline span {
+  position: absolute;
+  right: calc(100% + 12px);
+  transform: translateY(-55%);
+}
+.axis {
+  position: absolute;
+  top: calc(100% + 11px);
+  left: -4px;
+  right: -8px;
+}
+.hint {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.assumptions {
+  border: 0;
+}
+.assumptions summary {
+  display: flex;
+  color: #bdcbd9;
+  font-size: 15px;
+  gap: 10px;
+  width: fit-content;
+}
+.assumptions p {
+  margin: 0 0 12px;
+  max-width: 920px;
+  font-size: 16px;
+}
+@media (max-width: 1050px) {
+  .metrics {
+    gap: 12px;
+  }
+  .metrics button {
+    font-size: 14px;
+  }
+  .lab form {
+    padding: 21px;
+  }
+}
+@media (max-width: 900px) {
+  .lab {
+    display: flex;
+    flex-direction: column;
+  }
+  .lab form {
+    grid-template-columns: repeat(4, 1fr);
+    border: none;
+    border-bottom: 1px solid #263849;
+  }
+  .lab .primary {
+    justify-self: start;
+  }
+  .metrics {
+    gap: 20px;
+  }
+}
+@media (max-width: 680px) {
+  .lab form {
+    grid-template-columns: 1fr 1fr;
+    padding: 18px;
+  }
+  .lab .primary {
+    justify-self: stretch;
+  }
+  .simTitle {
+    flex-wrap: wrap;
+    gap: 0 18px;
+    margin-bottom: 14px;
+  }
+  .simTitle h2 {
+    font-size: clamp(22px, 6.2vw, 32px);
+    margin: 12px 0;
+  }
+  .export {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .lab label {
+    font-size: 13px;
+  }
+  .results {
+    padding: 17px 14px;
+  }
+  .metrics {
+    gap: 5px;
+    border: 0;
+  }
+  .metrics button {
+    padding: 6px 8px;
+    border: 1px solid #314457;
+    border-radius: 6px;
+    font-size: 12.5px;
+  }
+  .metrics button[aria-pressed='true'] {
+    border-color: var(--mint);
+  }
+  .readings {
+    gap: 7%;
+  }
+  .readings b {
+    font-size: 18px;
+  }
+  .readings span {
+    font-size: 12px;
+  }
+  .runInfo,
+  .axis,
+  .gridline {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .chart {
+    height: 170px;
+    margin-left: 36px;
+  }
+  .gridline span {
+    right: calc(100% + 6px);
+  }
+  .hint {
+    font-size: 13px;
+  }
+}
